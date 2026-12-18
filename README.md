@@ -245,3 +245,11 @@ The project has reached *30.0 FPS only in specific moments*, such as the title s
 Current status remains an early technical test with an internal target of 25 FPS. A stock, non-rooted device without overclock or external cooling should expect lower and less stable performance.
 
 ---
+
+
+
+
+
+
+
+
