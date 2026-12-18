@@ -1,1 +1,228 @@
 # --halo-infinite-r7
+
+HaloInfinite-Recomp-Android
+
+Experimental recompilation of *Halo Infinite* for Android ARM64, based on the *PC campaign version*.
+
+> *Project status: private development / early technical test*
+> After approximately one year of development, the game can boot, load maps, and run real gameplay in our internal test environment, with a current internal limit of *25 FPS*.
+>
+> *No public testing will be released until 2027.* At that point, the first external testing phase will open, focused on Adreno devices that have not yet been tested by the team.
+
+This is not an official port, it is not emulation, and it does not include any game files. Users must provide their own original files from the PC campaign version.
+
+---
+
+Project base
+
+This recomp is based exclusively on the *PC campaign version* of Halo Infinite.
+
+This means:
+
+- The Xbox Series X|S version is not used as a base
+- The multiplayer version is not used as a base
+- There is no Xbox Live support
+- There is no matchmaking or online play
+- Required files will come from the user's own PC campaign installation
+- PC game updates may break compatibility and require new recompilation patches
+
+The current goal is only to get the campaign running locally on Android.
+
+---
+
+Technical overview
+
+Halo Infinite on PC was developed for x86-64 and DirectX 12. This project recompiles the original campaign executable to ARM64 and provides a compatibility layer for Windows and Xbox APIs that do not exist on Android.
+
+Main components:
+
+- *Static recompiler x86-64 → ARM64*
+  Ahead-of-time translation of functions from the original executable, with manual patches for timing-sensitive, threading, and memory-related code.
+- *Win32/Xbox compatibility layer*
+  Partial implementation of filesystem, synchronization, threads, virtual memory, registry, input, and local services.
+- *Graphics translation DirectX 12 → Vulkan*
+  Conversion of pipelines, descriptors, resource barriers, and shaders. Runtime shader compilation remains the main source of stuttering.
+- *Audio subsystem*
+  XAudio2 translation to AAudio/OpenSL ES, with software resampling and mixing.
+- *Input*
+  Bluetooth/USB gamepad support through the Android Input API. Touch controls are in development.
+
+---
+
+Current status
+Component	Status
+Executable boot	Working in internal environment
+Main menu	Working with visual issues
+PC campaign	Partially playable in internal tests
+Open world	Loads, with severe pop-in
+Multiplayer	Out of scope
+Xbox Live	Not implemented
+Audio	Working with dropouts
+Local saves	Experimental
+Touch controls	In development
+Gamepad	Working
+Performance
+
+- *Current internal limit: 25 FPS*
+- Internal resolution: *720p dynamic*
+- Average stable session: 15-25 minutes with active cooling
+- Observed RAM usage: 6.5-8.5 GB
+- Thermals: severe throttling without an external cooler
+
+The 25 FPS limit is not arbitrary. Above that value, thread synchronization failures, shader compilation spikes, and memory pressure increase sharply. Unlocking the framerate at this stage causes reproducible crashes when loading large areas.
+
+---
+
+Testing availability
+
+There is currently no public APK, no open beta, and no tester program.
+
+Estimated timeline:
+
+- *2026*: private development, internal stabilization, and crash fixing
+- *2027*: first external tests on untested Adreno devices
+- *TBD*: possible limited public test, only if stability and performance allow it
+
+The 2027 phase will not be a release. It will be a closed test to collect logs, Adreno driver compatibility data, and thermal behavior on models the team does not physically own.
+
+Until then, any APK circulating under this project's name should be considered fake.
+
+---
+
+Compatibility
+
+Public compatibility has not been defined yet.
+
+Internal tests have been performed on a very limited number of development devices. That does not mean the project works on every phone with the same SoC, as GPU driver, Android version, available RAM, and cooling change the result significantly.
+
+Adreno
+
+Adreno devices will be the first target of external testing in *2027*, precisely because many models remain untested.
+
+That phase aims to validate:
+
+- Adreno 730 and variants
+- Adreno 735
+- Adreno 740
+- Adreno 750
+- Adreno 830 and later, depending on availability
+
+Until that phase is complete, no Adreno model should be considered officially supported.
+
+Mali, Xclipse, and others
+
+- *Mali*: not supported at this stage
+- *Xclipse*: untested
+- *PowerVR / others*: out of scope
+
+Mali support is not ruled out, but it is not part of the first testing phase.
+
+---
+
+Estimated requirements for the 2027 phase
+
+These requirements are preliminary and may change:
+
+- Android 13 or higher
+- ARM64
+- Compatible Adreno GPU, to be validated
+- 12 GB RAM recommended
+- 8 GB RAM absolute minimum to boot, with no stability guarantee
+- 35 GB free storage
+- Original PC campaign files provided by the user
+- Active cooling recommended
+
+Meeting these requirements does not guarantee access to testing or full compatibility.
+
+---
+
+Installation
+
+No public installation is available at this stage.
+
+When the 2027 testing phase opens, the planned procedure for accepted testers will be:
+
+1. Install the test APK provided by the team.
+2. Grant storage access permission.
+3. Select the folder containing the original PC campaign files.
+4. Wait for file verification and cache generation.
+5. First boot may take several minutes due to shader compilation.
+
+No assets, original executables, keys, or protected content are distributed.
+
+---
+
+Known issues
+
+- Stuttering when entering new areas due to shader compilation
+- Incomplete shadows and volumetric lighting
+- Late texture loading and pop-in
+- Audio desync in cutscenes
+- Crashes when switching apps or locking the screen
+- Saves incompatible between internal builds
+- High battery consumption
+- Thermal throttling in sessions longer than 10 minutes without cooling
+- Visual issues in UI and menus
+
+---
+
+Roadmap
+
+- [ ] Stabilize the recompiled PC campaign in the internal environment
+- [ ] Maintain stable 25 FPS without frequent crashes
+- [ ] Reduce shader compilation stuttering
+- [ ] Persistent per-device shader cache
+- [ ] Reduce RAM usage below 6 GB
+- [ ] Prepare logging system for external testers
+- [ ] *2027: first tests on untested Adreno devices*
+- [ ] Publish a real compatibility table based on 2027 results
+- [ ] Evaluate Mali support after the Adreno phase
+- [ ] Reach stable 30 FPS only after the base is stable
+- [ ] Configurable touch controls
+
+Multiplayer is not part of the current roadmap.
+
+---
+
+Building
+
+Tooling and compatibility layer source may be buildable once the repository opens to contributors. Full builds are not publicly available at this time.
+
+Planned development requirements:
+
+- Android NDK r26 or higher
+- CMake 3.28 or higher
+- Vulkan SDK
+- Python 3.11 for recompilation tools
+git clone --recursive <repo>
+cd HaloInfinite-Recomp-Android
+./scripts/build_android.sh arm64-v8a Release
+A full build of the recompiled module can take over an hour and requires at least 32 GB RAM on the development machine.
+
+---
+
+Legal notice
+
+Community project with no affiliation with Microsoft, Xbox Game Studios, or 343 Industries/Halo Studios.
+
+This repository does not contain original source code, assets, or game files. Users must only use legally obtained copies of the PC campaign version.
+
+---
+
+Contributions and issues
+
+Device compatibility issues are not accepted during the private phase.
+
+When the 2027 testing phase opens, every report must include:
+
+- Exact device model
+- SoC and Adreno GPU
+- Android version and GPU driver
+- Total and available RAM
+- Full crash log
+- Campaign area where the failure occurred
+- Approximate temperature and whether external cooling was used
+
+Issues without logs will be closed.
+
+-
