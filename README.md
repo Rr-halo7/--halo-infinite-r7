@@ -245,8 +245,50 @@ The project has reached *30.0 FPS only in specific moments*, such as the title s
 Current status remains an early technical test with an internal target of 25 FPS. A stock, non-rooted device without overclock or external cooling should expect lower and less stable performance.
 
 ---
+https://youtu.be/6Lin7ltdEhA?si=S7whdoiZXPPQNp7h
 
 
+## Gameplay Test Notes
+
+This gameplay looks and performs the way it does because several systems are being tested at the same time. This is not a clean performance test and it is not representative of normal gameplay.
+
+### Background shader compilation
+
+Shaders are being compiled in the background while playing. This consumes CPU and GPU resources and causes stuttering, frame drops, and inconsistent frame times during the session.
+
+This system is being tested to reduce the initial startup time of the game, instead of forcing all shaders to compile before entering the campaign.
+
+### Screen recording overhead
+
+The gameplay was recorded with the device screen recorder. Recording costs approximately **2-3 FPS** on top of the normal performance loss from shader compilation.
+
+### Dynamic shadows test
+
+Low-quality dynamic shadows are currently being tested, but only on some objects. They are not enabled for the whole scene.
+
+Because of this, some objects have no shadows, some have no texture loaded yet, and some appear completely gray. This is expected in the current test build and does not mean those assets are missing from the project.
+
+### Dynamic lighting and dynamic resolution
+
+Dynamic lighting is also being tested in this session.
+
+Dynamic resolution with a light upscale is enabled as well. Internal resolution changes during gameplay to try to maintain performance, which can make the image look softer or less sharp in some moments.
+
+### Frame generation
+
+A custom frame generation system is being developed specifically and exclusively for this recompilation project.
+
+It is still in an early test phase. At the moment, it increases the displayed frame rate and makes the game feel more playable, but it also introduces additional graphical errors and artifacts.
+
+Frame generation will be tested more seriously in future builds, once the game can maintain a stable **30 FPS at all times without it**. The goal is to use frame generation on top of a stable base frame rate, not to hide unstable performance.
+
+For now, frame generation should be considered experimental and not part of the normal performance target.
+
+### Current status
+
+This video shows a stress test with background shader compilation, screen recording, partial dynamic shadows, dynamic lighting, dynamic resolution, and experimental systems active at the same time.
+
+Performance and visual quality in this state are not final.
 
 
 
