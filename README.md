@@ -291,7 +291,39 @@ This video shows a stress test with background shader compilation, screen record
 Performance and visual quality in this state are not final.
 
 
+----
 
+## Project Update and Roadmap
 
+The project will continue. It is not cancelled or abandoned.
+
+I will take a break during **December 2026 and January 2027**. During that time I will only make small performance improvements and focus mainly on **shader loading and compilation**, since that is currently one of the biggest causes of stuttering.
+
+The goal is for the **first public beta release, planned between February and April 2027**, to be as stable as possible.
+
+### Minimum requirements
+
+Current minimum requirement is:
+
+- **Snapdragon 8 Gen 1 or higher**
+- **12 GB RAM**
+
+Devices with a lower Snapdragon may be able to open the game, but performance will be worse and it is not recommended or supported.
+
+The Snapdragon 8 Gen 1 was used as a base device in some tests and reached **20-25 FPS at its highest point**. It is not stable yet.
+
+12 GB RAM is currently required because the project uses a large amount of RAM at this stage of development.
+
+### Progress so far
+
+Seven months ago, a few months after starting this project, it was impossible to run it. Now it runs and it is playable in test conditions.
+
+In future updates, I hope the game can reach a **stable 30 FPS**. Only then will I properly add the frame generation system I am developing uniquely and exclusively for this project.
+
+### Please be patient
+
+This is a solo project. I know the subject and I do not depend on AI to do the work for me, but it is still tiring to develop, test, optimize, and document everything alone.
+
+Thank you in advance for your patience and for following the project.
 
 
