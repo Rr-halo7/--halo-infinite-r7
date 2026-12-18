@@ -1,6 +1,3 @@
-<img width="2372" height="1080" alt="Screenshot_2026-11-25-18-25-41-12_1b259f5d3df8635a659284002659e857~2" src="https://github.com/user-attachments/assets/8c0c6f23-ab54-45f2-a1a0-7524a73eec47" />
-<img width="2372" height="1080" alt="Screenshot_2026-11-25-18-25-41-12_1b259f5d3df8635a659284002659e857~2" src="https://github.com/user-attachments/assets/0c9923c0-5d24-4bbf-94d8-423c1364acbb" />
-# --halo-infinite-r7
 
 HaloInfinite-Recomp-Android
 
