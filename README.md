@@ -225,4 +225,4 @@ When the 2027 testing phase opens, every report must include:
 
 Issues without logs will be closed.
 
--
+-Performance-collage.jpg
