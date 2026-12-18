@@ -1,3 +1,5 @@
+<img width="2372" height="1080" alt="Screenshot_2026-11-25-18-25-41-12_1b259f5d3df8635a659284002659e857~2" src="https://github.com/user-attachments/assets/8c0c6f23-ab54-45f2-a1a0-7524a73eec47" />
+<img width="2372" height="1080" alt="Screenshot_2026-11-25-18-25-41-12_1b259f5d3df8635a659284002659e857~2" src="https://github.com/user-attachments/assets/0c9923c0-5d24-4bbf-94d8-423c1364acbb" />
 # --halo-infinite-r7
 
 HaloInfinite-Recomp-Android
@@ -326,4 +328,71 @@ This is a solo project. I know the subject and I do not depend on AI to do the w
 
 Thank you in advance for your patience and for following the project.
 
+<img width="2372" height="1080" alt="Screenshot_2026-11-22-18-08-47-68_1b259f5d3df8635a659284002659e857~2" src="https://github.com/user-attachments/assets/314972bb-4cb6-4123-8202-fe8183c1f807" />
+<img width="2372" height="1080" alt="Screenshot_2026-11-25-18-25-41-12_1b259f5d3df8635a659284002659e857~2" src="https://github.com/user-attachments/assets/8697d194-37d5-4887-997f-f209d62105db" />
+
+
+### Maximum quality screenshots
+
+![Maximum quality test 1](max-quality-01.jpg)
+
+![Maximum quality test 2](max-quality-02.jpg)
+
+These two screenshots were taken under different conditions from the gameplay test video.
+
+They were captured with:
+
+- Maximum graphics quality
+- High resolution
+- All shaders already compiled and loaded
+- Beta resolution upscaling enabled
+- Beta frame generation enabled
+- Dynamic resolution enabled
+
+Under these conditions, the game only reaches **15-20 FPS thanks to the beta frame generation system**. Without it, performance at maximum quality and high resolution would be lower.
+
+This configuration currently causes several issues:
+
+- Anti-aliasing errors
+- Image noise
+- White light appearing in some scenes
+- Delayed area loading
+- Delayed and cut-off audio
+
+These problems are caused by the current beta frame generation and beta resolution upscaling systems. They are still experimental and not ready for normal gameplay.
+
+Leaving those errors aside, the game looks really good at maximum quality. These screenshots are meant to show the visual potential of the project, not a playable or recommended configuration.
+
+The normal test target remains lower resolution, reduced shadows and lighting, and around 25-29 FPS with shaders already cached.
+
+#### Technical data
+
+| Item | Value |
+| --- | --- |
+| Device | RedMagic 10 Pro |
+| SoC | Snapdragon 8 Elite |
+| RAM | 24 GB |
+| Android version | Android 16 |
+| Root | Yes |
+| Optimization modules | Yes |
+| Overclock | Yes, CPU/GPU |
+| External cooling | Yes |
+| Graphics quality | Maximum |
+| Internal resolution | Dynamic, varies during gameplay |
+| Output resolution | Around 1080p and slightly above, varies due to upscaling |
+| Resolution upscaling | Beta, enabled |
+| Dynamic resolution | Enabled |
+| Frame generation | Beta, enabled, custom for this project |
+| Frame rate with frame generation | 15-20 FPS |
+| Frame rate without frame generation | Lower than 15-20 FPS |
+| Shaders | Fully compiled and cached before capture |
+| Background shader compilation | Disabled for these screenshots |
+| Dynamic shadows | Enabled, maximum quality test |
+| Dynamic lighting | Enabled, maximum quality test |
+| Anti-aliasing | Enabled, with visible errors |
+| Known issues | Anti-aliasing errors, image noise, white light in some scenes, delayed area loading, delayed and cut-off audio |
+
+-----
+
+últimas imágenes del juego hasta nuevo aviso..........
 
