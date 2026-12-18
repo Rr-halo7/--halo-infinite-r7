@@ -225,4 +225,23 @@ When the 2027 testing phase opens, every report must include:
 
 Issues without logs will be closed.
 
--Performance-collage.jpg
+-<img width="1600" height="966" alt="IMG-20261217-WA5518" src="https://github.com/user-attachments/assets/9739ea63-fefe-4485-8613-3db5cf0a7007" />
+
+Performance test device
+
+These screenshots were taken on a *RedMagic 10 Pro* with:
+
+- Root access
+- Optimization modules
+- CPU/GPU overclock
+- External cooling
+
+Even with this setup, performance is *not stable*.
+
+Frame rate varies heavily depending on the area, shader compilation, and thermal state. During gameplay, observed values ranged from severe drops to *7.0 FPS* up to *27.0-29.1 FPS* in lighter moments.
+
+The project has reached *30.0 FPS only in specific moments*, such as the title screen shown in the collage. This does *not* mean 30 FPS stable gameplay.
+
+Current status remains an early technical test with an internal target of 25 FPS. A stock, non-rooted device without overclock or external cooling should expect lower and less stable performance.
+
+---
